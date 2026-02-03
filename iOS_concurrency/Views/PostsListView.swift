@@ -25,6 +25,11 @@ struct PostsListView: View {
                     }
                 }
             }
+            .overlay(content: {
+                if self.vm.isLoading {
+                    ProgressView()
+                }
+            })
             .listStyle(.plain)
             .navigationTitle("Posts")
             .navigationBarTitleDisplayMode(.inline)

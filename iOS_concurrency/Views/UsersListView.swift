@@ -26,6 +26,11 @@ struct UsersListView: View {
                     }
                 }
             }
+            .overlay(content: {
+                if self.vm.isLoading {
+                    ProgressView()
+                }
+            })
             .listStyle(.plain)
             .navigationTitle("Users")
             .onAppear {

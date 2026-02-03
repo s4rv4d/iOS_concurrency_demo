@@ -10,10 +10,19 @@ import Combine
 
 class UserListViewModel: ObservableObject {
     @Published var users: [User] = []
+    @Published var isLoading = false
     
     func fetchUsers() {
         let apiService = APIService(urlString: "https://jsonplaceholder.typicode.com/users")
+        isLoading.toggle()
         apiService.getJSON { (result: Result<[User], APIError>) in
+            
+            defer {
+                DispatchQueue.main.async {
+                    self.isLoading.toggle()
+                }
+            }
+            
             switch result {
             case .success(let users):
                 DispatchQueue.main.async {
