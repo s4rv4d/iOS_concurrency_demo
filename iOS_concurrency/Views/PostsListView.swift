@@ -1,0 +1,41 @@
+//
+//  PostsListView.swift
+//  iOS_concurrency
+//
+//  Created by Sarvad Shetty on 02/02/2026.
+//
+
+import SwiftUI
+
+struct PostsListView: View {
+    
+    @StateObject var vm = PostListViewModel()
+    var userId: Int?
+    
+    var body: some View {
+        NavigationView {
+            List {
+                ForEach(vm.posts) { post in
+                    VStack(alignment: .leading) {
+                        Text(post.title)
+                            .font(.headline)
+                        Text(post.body)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .listStyle(.plain)
+            .navigationTitle("Posts")
+            .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                vm.userId = self.userId
+                vm.fetchPosts()
+            }
+        }
+    }
+}
+
+#Preview {
+    PostsListView(userId: 1)
+}
