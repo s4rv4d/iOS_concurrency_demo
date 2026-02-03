@@ -41,9 +41,9 @@ struct PostsListView: View {
             .listStyle(.plain)
             .navigationTitle("Posts")
             .navigationBarTitleDisplayMode(.inline)
-            .onAppear {
+            .task {
                 vm.userId = self.userId
-                vm.fetchPosts()
+                await vm.fetchPosts()
             }
         }
     }

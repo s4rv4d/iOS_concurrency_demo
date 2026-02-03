@@ -41,8 +41,8 @@ struct UsersListView: View {
             })
             .listStyle(.plain)
             .navigationTitle("Users")
-            .onAppear {
-                vm.fetchUsers()
+            .task {
+                await vm.fetchUsers()
             }
         }
     }
