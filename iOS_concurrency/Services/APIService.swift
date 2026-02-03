@@ -25,7 +25,7 @@ struct APIService {
                 return
             }
             guard error == nil else {
-                completionHandler(.failure(.dataTaskError))
+                completionHandler(.failure(.dataTaskError(error!.localizedDescription)))
                 return
             }
             guard let data = data else {
@@ -41,16 +41,31 @@ struct APIService {
                 let decodeData = try decoder.decode(T.self, from: data)
                 completionHandler(.success(decodeData))
             } catch {
-                completionHandler(.failure(.decodingError))
+                completionHandler(.failure(.decodingError(error.localizedDescription)))
             }
         }.resume()
     }
 }
 
-enum APIError: Error {
+enum APIError: Error, LocalizedError {
     case invalidUrl
     case invalidResponseStatus
-    case dataTaskError
+    case dataTaskError(String)
     case corruptData
-    case decodingError
+    case decodingError(String)
+    
+    var errorDescription: String? {
+        switch self {
+        case .invalidUrl:
+            return NSLocalizedString("The endpoint is invalid", comment: "")
+        case .invalidResponseStatus:
+            return NSLocalizedString("Failed to get valid response", comment: "")
+        case .dataTaskError(let string):
+            return string
+        case .corruptData:
+            return NSLocalizedString("Data is corrupted", comment: "")
+        case .decodingError(let string):
+            return string
+        }
+    }
 }

@@ -30,6 +30,14 @@ struct PostsListView: View {
                     ProgressView()
                 }
             })
+            .alert("App Error", isPresented: $vm.showAlert, actions: {
+                Button("OK") {
+                }
+            }, message: {
+                if let errorMessage = vm.errorMessage {
+                    Text(errorMessage)
+                }
+            })
             .listStyle(.plain)
             .navigationTitle("Posts")
             .navigationBarTitleDisplayMode(.inline)

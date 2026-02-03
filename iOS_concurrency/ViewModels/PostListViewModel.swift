@@ -12,6 +12,9 @@ class PostListViewModel: ObservableObject {
     
     @Published var posts: [Post] = []
     @Published var isLoading = false
+    @Published var showAlert = false
+    @Published var errorMessage: String?
+    
     var userId: Int? = nil
     
     func fetchPosts() {
@@ -32,7 +35,10 @@ class PostListViewModel: ObservableObject {
                         self.posts = posts
                     }
                 case .failure(let error):
-                    print(error)
+                    DispatchQueue.main.async {
+                        self.showAlert = true
+                        self.errorMessage = error.localizedDescription + "\n Please contact developer"
+                    }
                 }
             }
         }

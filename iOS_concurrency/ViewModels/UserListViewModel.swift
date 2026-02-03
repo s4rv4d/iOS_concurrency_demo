@@ -11,6 +11,8 @@ import Combine
 class UserListViewModel: ObservableObject {
     @Published var users: [User] = []
     @Published var isLoading = false
+    @Published var showAlert = false
+    @Published var errorMessage: String?
     
     func fetchUsers() {
         let apiService = APIService(urlString: "https://jsonplaceholder.typicode.com/users")
@@ -29,7 +31,10 @@ class UserListViewModel: ObservableObject {
                     self.users = users
                 }
             case .failure(let error):
-                print(error)
+                DispatchQueue.main.async {
+                    self.showAlert = true
+                    self.errorMessage = error.localizedDescription + "\n Please contact developer"
+                }
             }
         }
     }
