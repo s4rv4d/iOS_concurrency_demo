@@ -14,14 +14,18 @@ struct UsersListView: View {
     var body: some View {
         NavigationView {
             List {
-                ForEach(vm.users) { user in
+                ForEach(vm.userAndPosts) { userAndPosts in
                     NavigationLink {
-                        PostsListView(userId: user.id)
+                        PostsListView(posts: userAndPosts.posts)
                     } label: {
-                        VStack(alignment: .leading) {
-                            Text(user.name)
-                                .font(.title)
-                            Text(user.email)
+                        HStack(alignment: .center) {
+                            VStack(alignment: .leading) {
+                                Text(userAndPosts.user.name)
+                                    .font(.title)
+                                Text(userAndPosts.user.email)
+                            }
+                            Spacer()
+                            Text("(\(userAndPosts.numberOfPost))")
                         }
                     }
                 }
